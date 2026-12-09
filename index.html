@@ -70,12 +70,13 @@ p{margin:0}
 /* ---------- tabs (underline) ---------- */
 .tabs{display:flex;gap:3px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{appearance:none;background:none;border:1px solid transparent;padding:10px 18px 9px;font:inherit;font-size:14px;
-  font-weight:400;color:var(--offwhite);opacity:.8;cursor:pointer;white-space:nowrap;
+.tab{appearance:none;background:var(--laranja-escuro);border:1px solid var(--laranja-escuro);padding:10px 18px 9px;font:inherit;font-size:14px;
+  font-weight:400;color:var(--offwhite);opacity:1;cursor:pointer;white-space:nowrap;
   text-transform:uppercase;letter-spacing:.03em;
   border-radius:8px 8px 0 0;margin-bottom:-1px;position:relative}
-.tab:hover{opacity:1}
+.tab:hover{opacity:.85}
 .tab[aria-selected="true"]{background:var(--card);border-color:var(--card);color:var(--ink);font-weight:900;opacity:1;z-index:2}
+.tab[aria-selected="true"]:hover{opacity:1}
 .tab:focus-visible{outline:2px solid var(--grafite);outline-offset:-2px}
 
 main{padding:20px 0 64px}
