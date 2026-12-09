@@ -1083,10 +1083,10 @@ function overall(){
     acc.set(r.team,a);
   }));
   return [...acc.values()].sort((a,b)=>b.points-a.points).map((r,i)=>{
-    const invested=LEAGUE.entrySeason+LEAGUE.entryWeek*r.weeks;
+    const weeklyNet=r.prizes-LEAGUE.entryWeek*r.weeks;
     const seasonPrize=at(i,LEAGUE.seasonPrizes);
-    return {...r,pos:i+1,invested,balance:r.prizes-invested,seasonPrize,
-      projected:r.prizes+seasonPrize-invested};
+    const overallNet=seasonPrize-LEAGUE.entrySeason;
+    return {...r,pos:i+1,seasonPrize,weeklyNet,overallNet,totalNet:weeklyNet+overallNet};
   });
 }
 
@@ -1292,7 +1292,7 @@ function renderOverall(){
   const wrap=el("div","tablewrap");
   const t=el("table");
   t.innerHTML=`<thead><tr><th class="l">#</th><th class="l">Time</th><th>Pontos</th>
-    <th>Prêmios</th><th>Investido</th><th>Caixa</th><th>Se acabasse hoje</th></tr></thead>`;
+    <th>Semanal</th><th>Geral</th><th>Total</th></tr></thead>`;
   const tb=el("tbody");
   rows.forEach(r=>{
     const tr=el("tr"); if(r.seasonPrize>0) tr.classList.add("inmoney");
@@ -1300,10 +1300,9 @@ function renderOverall(){
     tr.innerHTML=`<td class="l pos">${r.pos}</td>
       <td class="l team">${r.team}</td>
       <td class="pts">${pts(r.points)}</td>
-      <td class="money${r.prizes?'':' zero'}">${r.prizes?brl(r.prizes):"—"}</td>
-      <td class="money zero">${brl(r.invested)}</td>
-      <td class="money ${sign(r.balance)}">${plus(r.balance)}</td>
-      <td class="money ${r.seasonPrize?sign(r.projected):'zero'}">${r.seasonPrize?brl(r.seasonPrize):"—"}${r.seasonPrize?` <span class="flat-v">(${plus(r.projected)})</span>`:""}</td>`;
+      <td class="money ${sign(r.weeklyNet)}">${plus(r.weeklyNet)}</td>
+      <td class="money ${sign(r.overallNet)}">${plus(r.overallNet)}</td>
+      <td class="money ${sign(r.totalNet)}">${plus(r.totalNet)}</td>`;
     tb.append(tr);
     if(r.pos===5) tb.append(cutRow("cut-money",""));
   });
@@ -1316,7 +1315,7 @@ function renderOverall(){
     ["Vantagem", pts(lead.points-rows[1].points), "sobre o 2º"],
     ["Corte do top 5", pts(rows[4].points), "zona de prêmio geral"],
     ["Distância 6º→5º", pts(rows[4].points-rows[5].points), "para entrar na zona"],
-    ["No azul", rows.filter(r=>r.balance>0).length + " de " + rows.length, "considerando só as semanais"],
+    ["No azul", rows.filter(r=>r.weeklyNet>0).length + " de " + rows.length, "considerando só as semanais"],
     ["Em jogo", brl(LEAGUE.seasonPrizes.reduce((a,b)=>a+b,0)), "premiação geral"]
   ]));
   frag.append(card("Classificação geral", nw+(nw===1?" semana":" semanas"), box));
