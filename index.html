@@ -13,6 +13,7 @@
   --grafite:#1B1B1B;
   --offwhite:#F4F4F4;
   --marrom:#41250A;
+  --laranja-escuro:#E65E1B;
 
   --page:#FF681E;
   --card:#FFFFFF;
@@ -153,16 +154,16 @@ main{padding:20px 0 64px}
 .folder-tabs{display:flex;gap:3px;flex-wrap:wrap;padding-top:2px;position:relative}
 .ftab{appearance:none;font:inherit;font-size:13.5px;font-weight:400;cursor:pointer;white-space:nowrap;
   text-transform:uppercase;letter-spacing:.03em;
-  padding:9px 16px 8px;color:var(--ink-2);background:var(--card-2);
-  border:1px solid var(--line);border-radius:8px 8px 0 0;margin-bottom:-1px;position:relative}
+  padding:9px 16px 8px;color:var(--offwhite);background:var(--laranja-escuro);
+  border:1px solid var(--laranja-escuro);border-radius:8px 8px 0 0;margin-bottom:-1px;position:relative}
 @media(max-width:640px){
-  .folder-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .folder-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
   .ftab{white-space:normal;line-height:1.25;text-align:center;font-size:12px;
     padding:9px 6px;border-radius:8px;margin-bottom:0}
 }
-.ftab:hover{color:var(--accent)}
-.ftab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--offwhite);z-index:2;font-weight:400}
-.ftab[aria-selected="true"]:hover{color:var(--offwhite)}
+.ftab:hover{opacity:.85}
+.ftab[aria-selected="true"]{background:var(--grafite);border-color:var(--grafite);color:var(--offwhite);opacity:1;z-index:2;font-weight:400}
+.ftab[aria-selected="true"]:hover{opacity:1}
 .ftab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .folder-body{background:var(--card);border:1px solid var(--line);border-radius:0 8px 8px 8px;
   box-shadow:var(--shadow);overflow:hidden;position:relative}
